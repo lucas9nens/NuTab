@@ -24,7 +24,7 @@ git clone --recurse-submodules git@github.com:lucas9nens/NuTab.git
 
 It is recommended to use the `Live Server` extension from VSCode for local hosting. Our current tech stack is simple so everything should be able to work with that right now. 
 
-There is a current `v1.1.0` production build running on [GitHub pages](https://lucas9nens.github.io/NuTab/). It is exactly the same as what you would see after installing the real extension.
+There is a current `v1.1.0` production build running on [GitHub pages](https://lucas9nens.github.io/NuTab/newtab.html). It is exactly the same as what you would see after installing the real extension.
 
 **Note:** This project relies heavily on `local storage` so i'd recommend looking into that if you want to work with it. Make sure to not change any storage item ID's since it could mess with user data in the next update. Not a big deal if it happens though since the data is not precious but it just means the users have to reset whatever saved data was lost.
 
