@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link href="style.css" rel="stylesheet" type="text/css">
+    <link href="settings.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+    <div class="overlay-blur" id="settings" hidden>
+        <div class="settings-box">
+            <strong class="heading">Settings</strong>
+            <p class="secondary-text">Manage your settings and preferences.</p>
+
+            <!-- navbar -->
+            <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#" id="theme-link">Theme Customization</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" id="site-list-link">My Sites</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" id="pomodoro-link">Pomodoro</a>
+                </li>
+
+            </ul>
+
+
+            <br />
+            <hr>
+            <br />
+
+
+            <div id="customization-screen" class="screen">
+                <div class="row">
+                    <div class="col d-flex align-items-start" id="settings-cards">
+                        <div class="vision-board">
+                            <div class="vision-board-upload">
+                                <label class="slot" id="slot1">
+                                    <input type="file" accepts="image/*" id="vision-1" hidden>
+                                    +
+                                    <div class="image-container">
+                                        <img src="" height="60px" id="vision-1-img">
+                                    </div>
+                                </label>
+                            </div>
+
+                        </div>
+                        <div class="text-content">
+                            <strong>Background</strong>
+                            <p class="secondary-text">Upload a photo</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="sliders">
+                            <label for="range4" class="form-label text-start secondary-text"
+                                style="font-size: 1rem;">Background Brightness %: <output for="range4" id="rangeValue"
+                                    aria-hidden="true"
+                                    style="color: var(--selected-color); font-weight: bold;"></output>
+                            </label>
+                            <input type="range" class="form-range mode-dark" data-bs-theme="dark" min="0" max="100"
+                                value="50" id="range4">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col d-flex align-items-start" id="settings-cards">
+                        <input type="color" class="form-control form-control-color color-sample widget"
+                            id="widget-color-input" value="var(--widget-background-color);" title="Choose your color">
+                        <div class="text-content">
+                            <strong>Widget Color</strong><br />
+                            <input placeholder="#fffff" maxlength="7" class="color-input secondary-text"
+                                id="widget-color"></input>
+
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="sliders">
+                            <label for="range5" class="form-label text-start secondary-text"
+                                style="font-size: 1rem;">Widget Opacity %: <output for="range5" id="opacityRangeValue"
+                                    aria-hidden="true"
+                                    style="color: var(--selected-color); font-weight: bold;"></output>
+                            </label>
+                            <input type="range" class="form-range mode-dark" id="widget-transparency-input"
+                                data-bs-theme="dark" min="0" max="100" value="50" id="range5">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col d-flex align-items-start" id="settings-cards">
+                        <input type="color" class="form-control form-control-color color-sample widget"
+                            id="font-color-input" value="var(--font-color);" title="Choose your color">
+                        <div class="text-content">
+                            <strong>Text Color</strong><br />
+                            <input placeholder="#fffff" maxlength="7" class="color-input secondary-text"
+                                id="font-color"></input>
+                        </div>
+                    </div>
+                    <div class="col">
+
+                    </div>
+                </div>
+                <br />
+                <a class="d-block text-center" id="reset-theme">Reset Theme Colors</a>
+
+            </div>
+
+            <div id="site-list-screen" class="screen" style="display: none;">
+                <strong>My Sites</strong>
+                <p class="secondary-text">Add your most essential sites to your interface.</p>
+                <form class="row gy-2 gx-3 align-items-center site-form">
+                    <div class="col-auto">
+                        <label class="visually-hidden" for="site-name">Site Name</label>
+                        <input type="text" class="form-control" id="site-name" placeholder="Site Name">
+                    </div>
+                    <div class="col-auto">
+                        <label class="visually-hidden" for="site-address">Site Address</label>
+                        <input type="text" class="form-control" id="site-address" placeholder="www.site-address.com">
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary" id="add-site">Add +</button>
+                    </div>
+                </form>
+
+                <div class="site-list" id="site-list-container">
+
+                </div>
+            </div>
+
+            <div id="pomodoro-screen" class="screen" style="display: none;">
+                <strong>Pomodoro Timer Settings</strong>
+                <p class="secondary-text">Change time intervals (minutes)</p>
+                <form class="row gy-2 gx-3 align-items-center site-form">
+                    <div class="col-auto">
+                        <label for="pomo-focus" class="secondary-text" style="margin-bottom: 10px;">Focus</label>
+                        <input type="number" class="form-control" id="pomo-focus" placeholder="25">
+                    </div>
+                    <div class="col-auto">
+                        <label for="pomo-short-break" class="secondary-text" style="margin-bottom: 10px;">Short
+                            Break</label>
+                        <input type="number" class="form-control" id="pomo-short-break" placeholder="5">
+                    </div>
+                    <div class="col-auto">
+                        <label for="pomo-long-break" class="secondary-text" style="margin-bottom: 10px;">Long Break
+                            (Rest)</label>
+                        <input type="number" class="form-control" id="pomo-long-break" placeholder="15">
+                    </div>
+                    <div class="col-auto align-self-end">
+                        <button type="submit" class="btn btn-primary" id="add-pomodoro">Apply</button>
+                    </div>
+                </form>
+                <br />
+
+                <br />
+                <hr>
+                <p class="secondary-text" style="margin-top: 20px;">"<a
+                        href="https://www.techtarget.com/whatis/definition/pomodoro-technique"
+                        style="text-decoration: underline; color: var(--selected-color);">The Pomodoro Technique</a> is
+                    a time management method based on 25-minute stretches of focused work broken by five-minute breaks.
+                    Longer breaks, typically 15 to 30 minutes, are taken after four consecutive work intervals. Each
+                    work interval is called a pomodoro, the Italian word for tomato (plural: pomodori)." <br /></p>
+            </div>
+
+
+            <i class="settings-exit fa-solid fa-xmark"></i>
+        </div>
+
+    </div>
+
+    <div class="master-container">
+
+        <div class="widget-container flex-layout d-flex justify-content-between align-items-start">
+            <div class="flex-grow-1" style="text-align: left;">
+                <div style="font-weight: bold;">
+                    <div style="display: flex;">
+                        <p>My Sites</p>
+                    </div>
+                    <ul id="bookmarks" class="weblinks">
+                        <!---<li><a href="#">Gmail</a></li>
+                        <li><a href="#">Canvas</a></li>
+                        <li><a href="#">Calendar</a></li>-->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column align-items-end widget-panel">
+
+                <!-- Tasks -->
+                <div class="widget" style="padding: 25px;">
+                    <div style="width: fit-content;">
+                        <strong>To-Do list</strong>
+                        <ul id="task-collection" style="padding: 0;">
+                            <!--<li class="task">
+                                    <span class="check-circle"></span>
+                                    <input type="text" class="task-text" value="Buy groceries">
+                                </li>-->
+                        </ul>
+                        <li class="task">
+                            <span class="check-circle"></span>
+                            <input type="text" class="task-text" id="input-box" placeholder="New Task"
+                                autocomplete="off">
+                        </li>
+                    </div>
+                </div>
+
+                <!-- Pomodoro -->
+                <div class="widget" style="text-align: center; padding: 12px 25px 25px 25px;">
+                    <div style="width: 100%;">
+                        <div style="padding: 0 40px 0 40px; display: flex; justify-content: space-between;">
+                            <strong id="focus">Focus</strong>
+                            <strong id="break">Break</strong>
+                            <strong id="rest">Rest</strong>
+                        </div>
+                        <hr style="margin: 12px -25px 0 -25px; border: none; border-top: 1px solid rgb(153, 153, 153, 30%);">
+                    </div>
+                    <strong style="font-size: 5em; display: block; padding: 10px 0 10px 0px;" id="timer-display">25:00</strong>
+                    <div style="display: flex; justify-content: center; gap: 20px;">
+                        <button class="pomobutton main" id="controls">Start</button>
+                        <button class="pomobutton secondary" id="reset">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Productivity Tracker -->
+                <div class="widget"
+                    style="display: flex; padding: 20px 25px 20px 25px; align-items: center; gap: 10px;">
+                    <strong>Daily Task Streak</strong>
+                    <div style="margin-left: 42px;" class="tracker-tile" id="d0"></div>
+                    <div class="tracker-tile" id="d1"></div>
+                    <div class="tracker-tile" id="d2"></div>
+                    <div class="tracker-tile" id="d3"></div>
+                    <div class="tracker-tile" id="d4"></div>
+                    <div class="tracker-tile" id="d5"></div>
+                    <div class="tracker-tile" id="d6"></div>
+                </div>
+
+            </div>
+        </div>
+        <button class="mini-button"><i class="fa-solid fa-gear"></i></button>
+
+        <!-- Modal -->
+        <div class="modal fade" style="color: white;" id="exampleModal" tabindex="-1"
+            aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">Confirm</h5>
+                        <button type="button" class="btn-close" style="filter: invert(1);" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" id="delete-message">
+                        {proceed with deletion message}
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary"
+                            style="background-color: var(--delete-color); border: none;" data-bs-dismiss="modal"
+                            id="modalDelete">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Version Update -->
+
+        <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <img src="..." class="rounded me-2" alt="...">
+                <strong class="me-auto">Bootstrap</strong>
+                <small>11 mins ago</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                Hello, world! This is a toast message.
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/scripts/script.js" defer></script>
+    <script src="/scripts/settings.js" defer></script>
+    <script src="/scripts/modal.js" defer></script>
+    <script src="/scripts/pomo.js" defer></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+
+    <div class="background">
+    </div>
+
+
+</body>
+
+</html>
